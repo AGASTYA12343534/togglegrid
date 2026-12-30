@@ -1,0 +1,75 @@
+{
+  "ver": 1,
+  "flags": {
+    "new-checkout": {
+      "kind": "bool", "salt": "s1", "live": true, "killed": false,
+      "variants": { "on": true, "off": false }, "off": "off",
+      "needs": [], "group": null,
+      "rules": [
+        {
+          "id": "staff",
+          "all": [{ "attr": "plan", "op": "in", "vals": ["internal"] }],
+          "serve": { "variant": "on" }
+        },
+        {
+          "id": "india-half",
+          "all": [
+            { "attr": "country", "op": "in", "vals": ["IN"] },
+            { "attr": "app_ver", "op": "gte", "vals": [4] }
+          ],
+          "serve": { "pct": 50000, "split": [{ "variant": "on", "weight": 100000 }] }
+        }
+      ],
+      "base": { "pct": 25000, "split": [{ "variant": "on", "weight": 100000 }] }
+    },
+    "one-tap-pay": {
+      "kind": "bool", "salt": "s1", "live": true, "killed": false,
+      "variants": { "on": true, "off": false }, "off": "off",
+      "needs": [{ "flag": "new-checkout", "in": ["on"] }], "group": null,
+      "rules": [], "base": { "variant": "on" }
+    },
+    "price-test": {
+      "kind": "multi", "salt": "s1", "live": true, "killed": false,
+      "variants": { "off": "none", "control": "monthly", "annual": "annual", "both": "both" },
+      "off": "off", "needs": [], "group": "pricing-page", "rules": [],
+      "base": {
+        "pct": 100000,
+        "split": [
+          { "variant": "control", "weight": 34000 },
+          { "variant": "annual", "weight": 33000 },
+          { "variant": "both", "weight": 33000 }
+        ]
+      }
+    },
+    "banner-test": {
+      "kind": "multi", "salt": "s1", "live": true, "killed": false,
+      "variants": { "off": "none", "control": "plain", "bold": "bold" },
+      "off": "off", "needs": [], "group": "pricing-page", "rules": [],
+      "base": {
+        "pct": 100000,
+        "split": [
+          { "variant": "control", "weight": 50000 },
+          { "variant": "bold", "weight": 50000 }
+        ]
+      }
+    },
+    "🚀-limits": {
+      "kind": "json", "salt": "s1", "live": true, "killed": false,
+      "variants": {
+        "safe": { "timeout_ms": 800, "retries": 1 },
+        "fast": { "timeout_ms": 250, "retries": 3 }
+      },
+      "off": "safe", "needs": [], "group": null, "rules": [],
+      "base": { "variant": "fast" }
+    }
+  },
+  "groups": {
+    "pricing-page": {
+      "salt": "g1",
+      "slots": [
+        { "flag": "price-test", "lo": 0, "hi": 50000 },
+        { "flag": "banner-test", "lo": 50000, "hi": 90000 }
+      ]
+    }
+  }
+}

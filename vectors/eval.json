@@ -1,0 +1,4573 @@
+{
+ "note": "Expected results written by hand from SPEC.md. Users in boundary cases were picked by bucket.",
+ "rulesets": {
+  "order": {
+   "ver": 1,
+   "flags": {
+    "killed": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": false,
+     "killed": true,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "a",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "off": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": false,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "plain": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "need-ok": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "plain",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "need-killed": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "killed",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "need-off-ok": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "off",
+       "in": [
+        "off"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "need-chain": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "need-killed",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "half": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "pct": 50000,
+      "split": [
+       {
+        "variant": "on",
+        "weight": 100000
+       }
+      ]
+     }
+    },
+    "need-half": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "half",
+       "in": [
+        "on",
+        "off"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "rules": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "one",
+       "all": [
+        {
+         "attr": "plan",
+         "op": "in",
+         "vals": [
+          "pro"
+         ]
+        },
+        {
+         "attr": "age",
+         "op": "gte",
+         "vals": [
+          18
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "off"
+       }
+      },
+      {
+       "id": "two",
+       "all": [
+        {
+         "attr": "plan",
+         "op": "in",
+         "vals": [
+          "pro"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "rule-roll": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "none",
+       "all": [
+        {
+         "attr": "plan",
+         "op": "in",
+         "vals": [
+          "pro"
+         ]
+        }
+       ],
+       "serve": {
+        "pct": 0,
+        "split": [
+         {
+          "variant": "on",
+          "weight": 100000
+         }
+        ]
+       }
+      }
+     ],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "constructor": {
+     "kind": "multi",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "off": "no",
+      "toString": "yes"
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "toString"
+     }
+    },
+    "__proto__": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "\ud83d\ude80": {
+     "kind": "json",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": {
+       "\u00e9": [
+        "\ud83d\ude80",
+        null,
+        1.5
+       ]
+      },
+      "off": {}
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    }
+   },
+   "groups": {}
+  },
+  "loops": {
+   "ver": 1,
+   "flags": {
+    "a": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "b",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "b": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "a",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "self": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "self",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "gone": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [
+      {
+       "flag": "missing",
+       "in": [
+        "on"
+       ]
+      }
+     ],
+     "group": null,
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    }
+   },
+   "groups": {}
+  },
+  "ramp-0": {
+   "ver": 1,
+   "flags": {
+    "ramp": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "pct": 0,
+      "split": [
+       {
+        "variant": "on",
+        "weight": 100000
+       }
+      ]
+     }
+    }
+   },
+   "groups": {}
+  },
+  "ramp-1": {
+   "ver": 1,
+   "flags": {
+    "ramp": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "pct": 1000,
+      "split": [
+       {
+        "variant": "on",
+        "weight": 100000
+       }
+      ]
+     }
+    }
+   },
+   "groups": {}
+  },
+  "ramp-99": {
+   "ver": 1,
+   "flags": {
+    "ramp": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "pct": 99000,
+      "split": [
+       {
+        "variant": "on",
+        "weight": 100000
+       }
+      ]
+     }
+    }
+   },
+   "groups": {}
+  },
+  "ramp-100": {
+   "ver": 1,
+   "flags": {
+    "ramp": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "pct": 100000,
+      "split": [
+       {
+        "variant": "on",
+        "weight": 100000
+       }
+      ]
+     }
+    }
+   },
+   "groups": {}
+  },
+  "ops": {
+   "ver": 1,
+   "flags": {
+    "in text": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "IN",
+          "DE"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "in is case-sensitive": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "de"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "in number": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          1
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "1 equals 1.0": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          1.0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "0 equals -0.0": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "true is not 1": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          1
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "1 is not true": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "false is not 0": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "text 1 is not 1": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          1
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "true matches true": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "empty text is a value": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          ""
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "list is not in": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "a"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "doubles past 2^53": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          9007199254740992
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "not_in": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "not_in",
+         "vals": [
+          "a"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "not_in listed": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "not_in",
+         "vals": [
+          "a"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "not_in other type": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "not_in",
+         "vals": [
+          1
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "emoji equal": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "\ud83d\ude80"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "no normalisation": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "\u00e9"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "lone surrogate equals U+FFFD": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "\ufffd"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains text": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "zz",
+          "oba"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains empty text": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          ""
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains in list": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "b"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains is exact in lists": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "b"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains on empty list": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "b"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains on number": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "1"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "contains number in list": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          2
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "half an emoji is not contained": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "\ud83d"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "starts": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "starts",
+         "vals": [
+          "foo"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "starts second value": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "starts",
+         "vals": [
+          "x",
+          "fo"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "starts no": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "starts",
+         "vals": [
+          "bar"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "starts on number": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "starts",
+         "vals": [
+          "1"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "half an emoji is no prefix": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "starts",
+         "vals": [
+          "\ud83d"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "ends": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "ends",
+         "vals": [
+          "@acme.com"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "ends no": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "ends",
+         "vals": [
+          "@acme.com"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "half an emoji is no suffix": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "ends",
+         "vals": [
+          "\ude80"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "gt": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gt",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "gt equal": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gt",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "gte equal": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gte",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "lt": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "lt",
+         "vals": [
+          -1
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "lt equal": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "lt",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "lte equal": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "lte",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "lte above": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "lte",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "compare text number": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gt",
+         "vals": [
+          5
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "compare true": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gte",
+         "vals": [
+          1
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "exists": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "exists empty text": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "exists false value": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "exists wants absent": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "exists",
+         "vals": [
+          false
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss in": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "in",
+         "vals": [
+          "a"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss not_in": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "not_in",
+         "vals": [
+          "a"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss contains": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "contains",
+         "vals": [
+          "a"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss starts": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "starts",
+         "vals": [
+          ""
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss ends": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "ends",
+         "vals": [
+          ""
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss gt": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gt",
+         "vals": [
+          0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss gte": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "gte",
+         "vals": [
+          0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss lt": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "lt",
+         "vals": [
+          0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "miss lte": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "lte",
+         "vals": [
+          0
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "want": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "absent": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "x",
+         "op": "exists",
+         "vals": [
+          false
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "proto": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "constructor",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "proto2": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "__proto__",
+         "op": "exists",
+         "vals": [
+          true
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    },
+    "emoji attr": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [
+      {
+       "id": "r",
+       "all": [
+        {
+         "attr": "\ud83c\udf0d",
+         "op": "in",
+         "vals": [
+          "\u0928\u092e\u0938\u094d\u0924\u0947"
+         ]
+        }
+       ],
+       "serve": {
+        "variant": "on"
+       }
+      }
+     ],
+     "base": {
+      "variant": "off"
+     }
+    }
+   },
+   "groups": {}
+  },
+  "mutex": {
+   "ver": 1,
+   "flags": {
+    "a": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": "g",
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    },
+    "b": {
+     "kind": "bool",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "on": true,
+      "off": false
+     },
+     "off": "off",
+     "needs": [],
+     "group": "g",
+     "rules": [],
+     "base": {
+      "variant": "on"
+     }
+    }
+   },
+   "groups": {
+    "g": {
+     "salt": "gs",
+     "slots": [
+      {
+       "flag": "a",
+       "lo": 0,
+       "hi": 40000
+      },
+      {
+       "flag": "b",
+       "lo": 40000,
+       "hi": 80000
+      }
+     ]
+    }
+   }
+  },
+  "split": {
+   "ver": 1,
+   "flags": {
+    "s": {
+     "kind": "multi",
+     "salt": "s1",
+     "live": true,
+     "killed": false,
+     "variants": {
+      "off": 0,
+      "x": 1,
+      "y": 2,
+      "z": 3
+     },
+     "off": "off",
+     "needs": [],
+     "group": null,
+     "rules": [],
+     "base": {
+      "pct": 100000,
+      "split": [
+       {
+        "variant": "x",
+        "weight": 0
+       },
+       {
+        "variant": "y",
+        "weight": 33333
+       },
+       {
+        "variant": "z",
+        "weight": 66667
+       }
+      ]
+     }
+    }
+   },
+   "groups": {}
+  }
+ },
+ "cases": [
+  {
+   "name": "kill beats live and rules",
+   "rules": "order",
+   "flag": "killed",
+   "key": "u",
+   "attrs": {
+    "a": 1
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "KILLED",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "not live",
+   "rules": "order",
+   "flag": "off",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "OFF",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "fixed base",
+   "rules": "order",
+   "flag": "plain",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "fixed base needs no user key",
+   "rules": "order",
+   "flag": "plain",
+   "key": "",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "prerequisite met",
+   "rules": "order",
+   "flag": "need-ok",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "prerequisite killed",
+   "rules": "order",
+   "flag": "need-killed",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "PREREQ",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "prerequisite may ask for off",
+   "rules": "order",
+   "flag": "need-off-ok",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "prerequisite chain",
+   "rules": "order",
+   "flag": "need-chain",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "PREREQ",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "rollout without user key",
+   "rules": "order",
+   "flag": "half",
+   "key": "",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ERROR",
+    "rule": null,
+    "error": "TARGETING_KEY_MISSING"
+   }
+  },
+  {
+   "name": "failed prerequisite is never met",
+   "rules": "order",
+   "flag": "need-half",
+   "key": "",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "PREREQ",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "first matching rule wins",
+   "rules": "order",
+   "flag": "rules",
+   "key": "u",
+   "attrs": {
+    "plan": "pro",
+    "age": 18
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "RULE",
+    "rule": "one",
+    "error": null
+   }
+  },
+  {
+   "name": "second rule when one condition fails",
+   "rules": "order",
+   "flag": "rules",
+   "key": "u",
+   "attrs": {
+    "plan": "pro",
+    "age": 17.99
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "two",
+    "error": null
+   }
+  },
+  {
+   "name": "empty attributes reach base",
+   "rules": "order",
+   "flag": "rules",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "no fall-through after a rule's rollout",
+   "rules": "order",
+   "flag": "rule-roll",
+   "key": "u",
+   "attrs": {
+    "plan": "pro"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "RULE",
+    "rule": "none",
+    "error": null
+   }
+  },
+  {
+   "name": "unknown flag",
+   "rules": "order",
+   "flag": "nope",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": null,
+    "value": null,
+    "reason": "ERROR",
+    "rule": null,
+    "error": "FLAG_NOT_FOUND"
+   }
+  },
+  {
+   "name": "inherited name is not a flag",
+   "rules": "order",
+   "flag": "toString",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": null,
+    "value": null,
+    "reason": "ERROR",
+    "rule": null,
+    "error": "FLAG_NOT_FOUND"
+   }
+  },
+  {
+   "name": "flag and variant named like object members",
+   "rules": "order",
+   "flag": "constructor",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "toString",
+    "value": "yes",
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "flag named __proto__",
+   "rules": "order",
+   "flag": "__proto__",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "emoji flag with nested JSON",
+   "rules": "order",
+   "flag": "\ud83d\ude80",
+   "key": "\ud83d\udc68\u200d\ud83d\udc69",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": {
+     "\u00e9": [
+      "\ud83d\ude80",
+      null,
+      1.5
+     ]
+    },
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "unvalidated ruleset fails closed: a",
+   "rules": "loops",
+   "flag": "a",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "PREREQ",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "unvalidated ruleset fails closed: self",
+   "rules": "loops",
+   "flag": "self",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "PREREQ",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "unvalidated ruleset fails closed: gone",
+   "rules": "loops",
+   "flag": "gone",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "PREREQ",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "0%: bucket 0 is out",
+   "rules": "ramp-0",
+   "flag": "ramp",
+   "key": "u-164073",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "0%: bucket 99999 is out",
+   "rules": "ramp-0",
+   "flag": "ramp",
+   "key": "u-75737",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "1%: bucket 0 is in",
+   "rules": "ramp-1",
+   "flag": "ramp",
+   "key": "u-164073",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "1%: bucket 999 is in",
+   "rules": "ramp-1",
+   "flag": "ramp",
+   "key": "u-79299",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "1%: bucket 1000 is out",
+   "rules": "ramp-1",
+   "flag": "ramp",
+   "key": "u-47337",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "1%: bucket 99999 is out",
+   "rules": "ramp-1",
+   "flag": "ramp",
+   "key": "u-75737",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "99%: bucket 0 is in",
+   "rules": "ramp-99",
+   "flag": "ramp",
+   "key": "u-164073",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "99%: bucket 98999 is in",
+   "rules": "ramp-99",
+   "flag": "ramp",
+   "key": "u-76918",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "99%: bucket 99000 is out",
+   "rules": "ramp-99",
+   "flag": "ramp",
+   "key": "u-101046",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "99%: bucket 99999 is out",
+   "rules": "ramp-99",
+   "flag": "ramp",
+   "key": "u-75737",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "100%: bucket 0 is in",
+   "rules": "ramp-100",
+   "flag": "ramp",
+   "key": "u-164073",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "100%: bucket 99999 is in",
+   "rules": "ramp-100",
+   "flag": "ramp",
+   "key": "u-75737",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: in text",
+   "rules": "ops",
+   "flag": "in text",
+   "key": "u",
+   "attrs": {
+    "x": "DE"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: in is case-sensitive",
+   "rules": "ops",
+   "flag": "in is case-sensitive",
+   "key": "u",
+   "attrs": {
+    "x": "DE"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: in number",
+   "rules": "ops",
+   "flag": "in number",
+   "key": "u",
+   "attrs": {
+    "x": 1
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: 1 equals 1.0",
+   "rules": "ops",
+   "flag": "1 equals 1.0",
+   "key": "u",
+   "attrs": {
+    "x": 1
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: 0 equals -0.0",
+   "rules": "ops",
+   "flag": "0 equals -0.0",
+   "key": "u",
+   "attrs": {
+    "x": -0.0
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: true is not 1",
+   "rules": "ops",
+   "flag": "true is not 1",
+   "key": "u",
+   "attrs": {
+    "x": true
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: 1 is not true",
+   "rules": "ops",
+   "flag": "1 is not true",
+   "key": "u",
+   "attrs": {
+    "x": 1
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: false is not 0",
+   "rules": "ops",
+   "flag": "false is not 0",
+   "key": "u",
+   "attrs": {
+    "x": false
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: text 1 is not 1",
+   "rules": "ops",
+   "flag": "text 1 is not 1",
+   "key": "u",
+   "attrs": {
+    "x": "1"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: true matches true",
+   "rules": "ops",
+   "flag": "true matches true",
+   "key": "u",
+   "attrs": {
+    "x": true
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: empty text is a value",
+   "rules": "ops",
+   "flag": "empty text is a value",
+   "key": "u",
+   "attrs": {
+    "x": ""
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: list is not in",
+   "rules": "ops",
+   "flag": "list is not in",
+   "key": "u",
+   "attrs": {
+    "x": [
+     "a"
+    ]
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: doubles past 2^53",
+   "rules": "ops",
+   "flag": "doubles past 2^53",
+   "key": "u",
+   "attrs": {
+    "x": 9007199254740993
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: not_in",
+   "rules": "ops",
+   "flag": "not_in",
+   "key": "u",
+   "attrs": {
+    "x": "b"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: not_in listed",
+   "rules": "ops",
+   "flag": "not_in listed",
+   "key": "u",
+   "attrs": {
+    "x": "a"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: not_in other type",
+   "rules": "ops",
+   "flag": "not_in other type",
+   "key": "u",
+   "attrs": {
+    "x": "1"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: emoji equal",
+   "rules": "ops",
+   "flag": "emoji equal",
+   "key": "u",
+   "attrs": {
+    "x": "\ud83d\ude80"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: no normalisation",
+   "rules": "ops",
+   "flag": "no normalisation",
+   "key": "u",
+   "attrs": {
+    "x": "e\u0301"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: lone surrogate equals U+FFFD",
+   "rules": "ops",
+   "flag": "lone surrogate equals U+FFFD",
+   "key": "u",
+   "attrs": {
+    "x": "\ud83d"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains text",
+   "rules": "ops",
+   "flag": "contains text",
+   "key": "u",
+   "attrs": {
+    "x": "foobar"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains empty text",
+   "rules": "ops",
+   "flag": "contains empty text",
+   "key": "u",
+   "attrs": {
+    "x": "foo"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains in list",
+   "rules": "ops",
+   "flag": "contains in list",
+   "key": "u",
+   "attrs": {
+    "x": [
+     "a",
+     "b"
+    ]
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains is exact in lists",
+   "rules": "ops",
+   "flag": "contains is exact in lists",
+   "key": "u",
+   "attrs": {
+    "x": [
+     "ab"
+    ]
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains on empty list",
+   "rules": "ops",
+   "flag": "contains on empty list",
+   "key": "u",
+   "attrs": {
+    "x": []
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains on number",
+   "rules": "ops",
+   "flag": "contains on number",
+   "key": "u",
+   "attrs": {
+    "x": 1
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: contains number in list",
+   "rules": "ops",
+   "flag": "contains number in list",
+   "key": "u",
+   "attrs": {
+    "x": [
+     1,
+     2.0
+    ]
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: half an emoji is not contained",
+   "rules": "ops",
+   "flag": "half an emoji is not contained",
+   "key": "u",
+   "attrs": {
+    "x": "\ud83d\ude80"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: starts",
+   "rules": "ops",
+   "flag": "starts",
+   "key": "u",
+   "attrs": {
+    "x": "foobar"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: starts second value",
+   "rules": "ops",
+   "flag": "starts second value",
+   "key": "u",
+   "attrs": {
+    "x": "foobar"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: starts no",
+   "rules": "ops",
+   "flag": "starts no",
+   "key": "u",
+   "attrs": {
+    "x": "foobar"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: starts on number",
+   "rules": "ops",
+   "flag": "starts on number",
+   "key": "u",
+   "attrs": {
+    "x": 12
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: half an emoji is no prefix",
+   "rules": "ops",
+   "flag": "half an emoji is no prefix",
+   "key": "u",
+   "attrs": {
+    "x": "\ud83d\ude80x"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: ends",
+   "rules": "ops",
+   "flag": "ends",
+   "key": "u",
+   "attrs": {
+    "x": "a@acme.com"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: ends no",
+   "rules": "ops",
+   "flag": "ends no",
+   "key": "u",
+   "attrs": {
+    "x": "a@acme.com.evil"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: half an emoji is no suffix",
+   "rules": "ops",
+   "flag": "half an emoji is no suffix",
+   "key": "u",
+   "attrs": {
+    "x": "x\ud83d\ude80"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: gt",
+   "rules": "ops",
+   "flag": "gt",
+   "key": "u",
+   "attrs": {
+    "x": 5.0001
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: gt equal",
+   "rules": "ops",
+   "flag": "gt equal",
+   "key": "u",
+   "attrs": {
+    "x": 5
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: gte equal",
+   "rules": "ops",
+   "flag": "gte equal",
+   "key": "u",
+   "attrs": {
+    "x": 5.0
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: lt",
+   "rules": "ops",
+   "flag": "lt",
+   "key": "u",
+   "attrs": {
+    "x": -1.5
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: lt equal",
+   "rules": "ops",
+   "flag": "lt equal",
+   "key": "u",
+   "attrs": {
+    "x": 5
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: lte equal",
+   "rules": "ops",
+   "flag": "lte equal",
+   "key": "u",
+   "attrs": {
+    "x": 5
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: lte above",
+   "rules": "ops",
+   "flag": "lte above",
+   "key": "u",
+   "attrs": {
+    "x": 6
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: compare text number",
+   "rules": "ops",
+   "flag": "compare text number",
+   "key": "u",
+   "attrs": {
+    "x": "6"
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: compare true",
+   "rules": "ops",
+   "flag": "compare true",
+   "key": "u",
+   "attrs": {
+    "x": true
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "op: exists",
+   "rules": "ops",
+   "flag": "exists",
+   "key": "u",
+   "attrs": {
+    "x": 0
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: exists empty text",
+   "rules": "ops",
+   "flag": "exists empty text",
+   "key": "u",
+   "attrs": {
+    "x": ""
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: exists false value",
+   "rules": "ops",
+   "flag": "exists false value",
+   "key": "u",
+   "attrs": {
+    "x": false
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "op: exists wants absent",
+   "rules": "ops",
+   "flag": "exists wants absent",
+   "key": "u",
+   "attrs": {
+    "x": 1
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss in",
+   "rules": "ops",
+   "flag": "miss in",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss in",
+   "rules": "ops",
+   "flag": "miss in",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss not_in",
+   "rules": "ops",
+   "flag": "miss not_in",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss not_in",
+   "rules": "ops",
+   "flag": "miss not_in",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss contains",
+   "rules": "ops",
+   "flag": "miss contains",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss contains",
+   "rules": "ops",
+   "flag": "miss contains",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss starts",
+   "rules": "ops",
+   "flag": "miss starts",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss starts",
+   "rules": "ops",
+   "flag": "miss starts",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss ends",
+   "rules": "ops",
+   "flag": "miss ends",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss ends",
+   "rules": "ops",
+   "flag": "miss ends",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss gt",
+   "rules": "ops",
+   "flag": "miss gt",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss gt",
+   "rules": "ops",
+   "flag": "miss gt",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss gte",
+   "rules": "ops",
+   "flag": "miss gte",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss gte",
+   "rules": "ops",
+   "flag": "miss gte",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss lt",
+   "rules": "ops",
+   "flag": "miss lt",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss lt",
+   "rules": "ops",
+   "flag": "miss lt",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: miss lte",
+   "rules": "ops",
+   "flag": "miss lte",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: miss lte",
+   "rules": "ops",
+   "flag": "miss lte",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: want",
+   "rules": "ops",
+   "flag": "want",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: want",
+   "rules": "ops",
+   "flag": "want",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "missing attribute: exists false",
+   "rules": "ops",
+   "flag": "absent",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "null attribute: exists false",
+   "rules": "ops",
+   "flag": "absent",
+   "key": "u",
+   "attrs": {
+    "x": null
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "inherited member is not an attribute",
+   "rules": "ops",
+   "flag": "proto",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "own attribute named constructor",
+   "rules": "ops",
+   "flag": "proto",
+   "key": "u",
+   "attrs": {
+    "constructor": 1
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "__proto__ is not an attribute",
+   "rules": "ops",
+   "flag": "proto2",
+   "key": "u",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "own attribute named __proto__",
+   "rules": "ops",
+   "flag": "proto2",
+   "key": "u",
+   "attrs": {
+    "__proto__": 1
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "emoji attribute name",
+   "rules": "ops",
+   "flag": "emoji attr",
+   "key": "u",
+   "attrs": {
+    "\ud83c\udf0d": "\u0928\u092e\u0938\u094d\u0924\u0947"
+   },
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "RULE",
+    "rule": "r",
+    "error": null
+   }
+  },
+  {
+   "name": "mutex: last bucket of slot a, flag a",
+   "rules": "mutex",
+   "flag": "a",
+   "key": "m-259344",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "mutex: last bucket of slot a, flag b",
+   "rules": "mutex",
+   "flag": "b",
+   "key": "m-259344",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "MUTEX",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "mutex: first bucket of slot b, flag a",
+   "rules": "mutex",
+   "flag": "a",
+   "key": "m-222077",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "MUTEX",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "mutex: first bucket of slot b, flag b",
+   "rules": "mutex",
+   "flag": "b",
+   "key": "m-222077",
+   "attrs": {},
+   "want": {
+    "variant": "on",
+    "value": true,
+    "reason": "DEFAULT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "mutex: first bucket past both, flag a",
+   "rules": "mutex",
+   "flag": "a",
+   "key": "m-204839",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "MUTEX",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "mutex: first bucket past both, flag b",
+   "rules": "mutex",
+   "flag": "b",
+   "key": "m-204839",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "MUTEX",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "mutex without user key",
+   "rules": "mutex",
+   "flag": "a",
+   "key": "",
+   "attrs": {},
+   "want": {
+    "variant": "off",
+    "value": false,
+    "reason": "ERROR",
+    "rule": null,
+    "error": "TARGETING_KEY_MISSING"
+   }
+  },
+  {
+   "name": "split: zero weight is skipped",
+   "rules": "split",
+   "flag": "s",
+   "key": "m-25371",
+   "attrs": {},
+   "want": {
+    "variant": "y",
+    "value": 2,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "split: last bucket of y",
+   "rules": "split",
+   "flag": "s",
+   "key": "m-81486",
+   "attrs": {},
+   "want": {
+    "variant": "y",
+    "value": 2,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "split: first bucket of z",
+   "rules": "split",
+   "flag": "s",
+   "key": "m-246658",
+   "attrs": {},
+   "want": {
+    "variant": "z",
+    "value": 3,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  },
+  {
+   "name": "split: highest bucket",
+   "rules": "split",
+   "flag": "s",
+   "key": "m-59214",
+   "attrs": {},
+   "want": {
+    "variant": "z",
+    "value": 3,
+    "reason": "ROLLOUT",
+    "rule": null,
+    "error": null
+   }
+  }
+ ]
+}

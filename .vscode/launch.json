@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Trace a flag",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.cli",
+      "args": ["eval", "examples/demo.json", "new-checkout", "--user", "amara", "--attr", "plan=internal"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

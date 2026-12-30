@@ -1,0 +1,131 @@
+{
+ "note": "Published MurmurHash3 x86 32-bit test values. Not produced by this project's code.",
+ "cases": [
+  {
+   "name": "empty",
+   "hex": "",
+   "seed": 0,
+   "want": 0
+  },
+  {
+   "name": "empty, seed 1",
+   "hex": "",
+   "seed": 1,
+   "want": 1364076727
+  },
+  {
+   "name": "empty, seed ffffffff",
+   "hex": "",
+   "seed": 4294967295,
+   "want": 2180083513
+  },
+  {
+   "name": "four ff bytes",
+   "hex": "ffffffff",
+   "seed": 0,
+   "want": 1982413648
+  },
+  {
+   "name": "21436587",
+   "hex": "21436587",
+   "seed": 0,
+   "want": 4116402539
+  },
+  {
+   "name": "21436587 seeded",
+   "hex": "21436587",
+   "seed": 1350757870,
+   "want": 593689054
+  },
+  {
+   "name": "3 byte tail",
+   "hex": "214365",
+   "seed": 0,
+   "want": 2118813236
+  },
+  {
+   "name": "2 byte tail",
+   "hex": "2143",
+   "seed": 0,
+   "want": 2700587130
+  },
+  {
+   "name": "1 byte tail",
+   "hex": "21",
+   "seed": 0,
+   "want": 1919294708
+  },
+  {
+   "name": "four zero bytes",
+   "hex": "00000000",
+   "seed": 0,
+   "want": 593689054
+  },
+  {
+   "name": "three zero bytes",
+   "hex": "000000",
+   "seed": 0,
+   "want": 2247144487
+  },
+  {
+   "name": "two zero bytes",
+   "hex": "0000",
+   "seed": 0,
+   "want": 821347078
+  },
+  {
+   "name": "one zero byte",
+   "hex": "00",
+   "seed": 0,
+   "want": 1364076727
+  },
+  {
+   "name": "aaaa",
+   "hex": "61616161",
+   "seed": 2538058380,
+   "want": 1519878282
+  },
+  {
+   "name": "aaa",
+   "hex": "616161",
+   "seed": 2538058380,
+   "want": 675152176
+  },
+  {
+   "name": "aa",
+   "hex": "6161",
+   "seed": 2538058380,
+   "want": 1562449702
+  },
+  {
+   "name": "a",
+   "hex": "61",
+   "seed": 2538058380,
+   "want": 2141232806
+  },
+  {
+   "name": "abcd",
+   "hex": "61626364",
+   "seed": 2538058380,
+   "want": 4031219239
+  },
+  {
+   "name": "Hello, world!",
+   "hex": "48656c6c6f2c20776f726c6421",
+   "seed": 2538058380,
+   "want": 612912314
+  },
+  {
+   "name": "greek pi x8, UTF-8",
+   "hex": "cf80cf80cf80cf80cf80cf80cf80cf80",
+   "seed": 2538058380,
+   "want": 3581961153
+  },
+  {
+   "name": "quick brown fox",
+   "hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+   "seed": 2538058380,
+   "want": 799549133
+  }
+ ]
+}
