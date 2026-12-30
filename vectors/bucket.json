@@ -1,0 +1,500 @@
+{
+ "note": "Bucket inputs with awkward encodings and boundaries. Values come from app/core/murmur.py, whose hash is checked against hash.json.",
+ "cases": [
+  {
+   "name": "plain ascii",
+   "parts": [
+    "rollout",
+    "new-checkout",
+    "s1",
+    "amara"
+   ],
+   "hash": 2817831471,
+   "bucket": 65607
+  },
+  {
+   "name": "empty user",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    ""
+   ],
+   "hash": 854458778,
+   "bucket": 19894
+  },
+  {
+   "name": "all parts empty",
+   "parts": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "hash": 1570240022,
+   "bucket": 36559
+  },
+  {
+   "name": "no parts",
+   "parts": [],
+   "hash": 0,
+   "bucket": 0
+  },
+  {
+   "name": "prefix split a",
+   "parts": [
+    "ab",
+    "c"
+   ],
+   "hash": 2178717277,
+   "bucket": 50727
+  },
+  {
+   "name": "prefix split b",
+   "parts": [
+    "a",
+    "bc"
+   ],
+   "hash": 1012705473,
+   "bucket": 23578
+  },
+  {
+   "name": "colon in key a",
+   "parts": [
+    "1:a",
+    "b"
+   ],
+   "hash": 2849036357,
+   "bucket": 66334
+  },
+  {
+   "name": "colon in key b",
+   "parts": [
+    "1",
+    "a:b"
+   ],
+   "hash": 4242199468,
+   "bucket": 98771
+  },
+  {
+   "name": "emoji user",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ud83d\ude80"
+   ],
+   "hash": 2277142572,
+   "bucket": 53018
+  },
+  {
+   "name": "emoji flag",
+   "parts": [
+    "rollout",
+    "\ud83d\ude80-limits",
+    "s1",
+    "amara"
+   ],
+   "hash": 1945677499,
+   "bucket": 45301
+  },
+  {
+   "name": "family emoji, zero-width joiners",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
+   ],
+   "hash": 1081170782,
+   "bucket": 25172
+  },
+  {
+   "name": "skin tone",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ud83d\udc4d\ud83c\udffd"
+   ],
+   "hash": 1775717153,
+   "bucket": 41344
+  },
+  {
+   "name": "flag emoji",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ud83c\uddee\ud83c\uddf3"
+   ],
+   "hash": 3507008635,
+   "bucket": 81653
+  },
+  {
+   "name": "e acute, one code point",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\u00e9"
+   ],
+   "hash": 2606377186,
+   "bucket": 60684
+  },
+  {
+   "name": "e acute, combining",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "e\u0301"
+   ],
+   "hash": 61123536,
+   "bucket": 1423
+  },
+  {
+   "name": "devanagari",
+   "parts": [
+    "rollout",
+    "\u0928\u092f\u093e-\u091a\u0947\u0915\u0906\u0909\u091f",
+    "s1",
+    "\u0905\u0917\u0938\u094d\u0924\u094d\u092f"
+   ],
+   "hash": 4088895761,
+   "bucket": 95202
+  },
+  {
+   "name": "tamil",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"
+   ],
+   "hash": 4281941493,
+   "bucket": 99696
+  },
+  {
+   "name": "arabic",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\u0645\u0631\u062d\u0628\u0627"
+   ],
+   "hash": 2035655418,
+   "bucket": 47396
+  },
+  {
+   "name": "japanese",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\u65e5\u672c\u8a9e"
+   ],
+   "hash": 4096980566,
+   "bucket": 95390
+  },
+  {
+   "name": "byte order mark kept",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ufeffamara"
+   ],
+   "hash": 2825822029,
+   "bucket": 65793
+  },
+  {
+   "name": "nul byte",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "a\u0000b"
+   ],
+   "hash": 1466716676,
+   "bucket": 34149
+  },
+  {
+   "name": "spaces kept",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    " amara "
+   ],
+   "hash": 3997682748,
+   "bucket": 93078
+  },
+  {
+   "name": "newline",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "a\nb"
+   ],
+   "hash": 3348403127,
+   "bucket": 77961
+  },
+  {
+   "name": "upper case differs",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "Amara"
+   ],
+   "hash": 1310757212,
+   "bucket": 30518
+  },
+  {
+   "name": "lower case differs",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "amara"
+   ],
+   "hash": 2983361455,
+   "bucket": 69461
+  },
+  {
+   "name": "sharp s",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "stra\u00dfe"
+   ],
+   "hash": 3028507337,
+   "bucket": 70512
+  },
+  {
+   "name": "dotless i",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\u0131I"
+   ],
+   "hash": 23854449,
+   "bucket": 555
+  },
+  {
+   "name": "lone high surrogate",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ud83d"
+   ],
+   "hash": 1612158212,
+   "bucket": 37535
+  },
+  {
+   "name": "lone low surrogate",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ude80"
+   ],
+   "hash": 1612158212,
+   "bucket": 37535
+  },
+  {
+   "name": "reversed pair",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ude80\ud83d"
+   ],
+   "hash": 1207686196,
+   "bucket": 28118
+  },
+  {
+   "name": "lone high, then pair",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ud83d\ud83d\ude80"
+   ],
+   "hash": 1436201680,
+   "bucket": 33439
+  },
+  {
+   "name": "replacement character itself",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\ufffd"
+   ],
+   "hash": 1612158212,
+   "bucket": 37535
+  },
+  {
+   "name": "last BMP and first astral",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\uffff\ud800\udc00"
+   ],
+   "hash": 3287280795,
+   "bucket": 76537
+  },
+  {
+   "name": "highest code point",
+   "parts": [
+    "rollout",
+    "f",
+    "s",
+    "\udbff\udfff"
+   ],
+   "hash": 2296140952,
+   "bucket": 53461
+  },
+  {
+   "name": "length 9",
+   "parts": [
+    "xxxxxxxxx"
+   ],
+   "hash": 896845247,
+   "bucket": 20881
+  },
+  {
+   "name": "length 10",
+   "parts": [
+    "xxxxxxxxxx"
+   ],
+   "hash": 1961520667,
+   "bucket": 45670
+  },
+  {
+   "name": "length 100 astral",
+   "parts": [
+    "\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80\ud83d\ude80"
+   ],
+   "hash": 324054217,
+   "bucket": 7544
+  },
+  {
+   "name": "lowest bucket",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-164073"
+   ],
+   "hash": 5923,
+   "bucket": 0
+  },
+  {
+   "name": "last in 1%",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-79299"
+   ],
+   "hash": 42940613,
+   "bucket": 999
+  },
+  {
+   "name": "first out of 1%",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-47337"
+   ],
+   "hash": 42986184,
+   "bucket": 1000
+  },
+  {
+   "name": "just under half",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-46942"
+   ],
+   "hash": 2147466912,
+   "bucket": 49999
+  },
+  {
+   "name": "exactly half",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-145867"
+   ],
+   "hash": 2147514615,
+   "bucket": 50000
+  },
+  {
+   "name": "last in 99%",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-76918"
+   ],
+   "hash": 4252015371,
+   "bucket": 98999
+  },
+  {
+   "name": "first out of 99%",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-101046"
+   ],
+   "hash": 4252037413,
+   "bucket": 99000
+  },
+  {
+   "name": "highest bucket",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "u-75737"
+   ],
+   "hash": 4294951432,
+   "bucket": 99999
+  },
+  {
+   "name": "hash just under 2^31",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "h-109904"
+   ],
+   "hash": 2147432168,
+   "bucket": 49998
+  },
+  {
+   "name": "hash just over 2^31",
+   "parts": [
+    "rollout",
+    "ramp",
+    "s1",
+    "h-463"
+   ],
+   "hash": 2147493778,
+   "bucket": 50000
+  }
+ ]
+}
